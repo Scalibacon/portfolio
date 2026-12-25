@@ -1,118 +1,179 @@
-.postit{
-  width: 15rem;
-  min-height: 15rem;
+@use './responsive' as *;
 
-  padding: 2rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.note {
+  --note-bg: #fff3b0;
+  --note-edge: #e9d97e;
+  --ink: #2a2415;
 
   position: relative;
-  color: rgb(var(--theme-color-lighter));
-  box-shadow: 2px 3px 10px 0px rgba(0,0,0,1);
-  background: #ffc;
+  width: 100%;
+  min-height: 15rem;
+  padding: 1.55rem 1.2rem 1.35rem;
 
-  cursor: pointer;
-  transform: rotate(var(--deg));
-  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 8px 8px 18px 8px;
+  color: var(--ink);
+  background:
+    linear-gradient(155deg, rgba(255, 255, 255, 0.62), transparent 102%),
+    radial-gradient(circle at 82% 92%, rgba(0, 0, 0, 0.04), transparent 45%),
+    var(--note-bg);
+  box-shadow:
+    0 18px 30px -20px rgba(10, 12, 20, 0.6),
+    0 2px 0 rgba(0, 0, 0, 0.04);
 
-  &:hover{
-    transform: rotate(0deg) scale(1.25);
-    box-shadow: 4px 6px 10px 0px rgba(0,0,0,1);
-    z-index: 5;
+  transform: rotate(var(--rotation, 0deg));
+  transform-origin: center top;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover,
+  &:focus-within {
+    z-index: 2;
+    transform: rotate(0deg) translateY(-6px) scale(1.02);
+    box-shadow:
+      0 28px 46px -22px rgba(10, 12, 20, 0.65),
+      0 2px 0 rgba(0, 0, 0, 0.04);
   }
 
-  &.draw0::after{
+  /* canto dobrado */
+  &::after {
     content: '';
-    width: 80px;
-    height: 68px;
+    position: absolute;
+    right: 0;
+    bottom: 0;
 
-    background: url('../assets/graffiti0.png');
-    background-size: 80px 68px;
+    border-style: solid;
+    border-width: 0 0 22px 22px;
+    border-color: transparent transparent var(--note-edge) transparent;
+    border-radius: 0 0 18px 0;
+
     opacity: 0.9;
-
-    position: absolute;
-    bottom: 1.1rem;
-    right: 1rem;
+    pointer-events: none;
   }
+}
 
-  &.draw1::after{
-    content: '';
-    width: 60px;
-    height: 60px;
+/* fita adesiva */
+.tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
 
-    background: url('../assets/graffiti1.png');
-    background-size: 60px 60px;
-    opacity: 0.9;
+  width: 86px;
+  height: 26px;
 
-    position: absolute;
-    bottom: 5rem;
-    right: 0.5rem;
+  transform: translateX(-50%) rotate(-2deg);
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.34));
+  box-shadow: 0 4px 8px -4px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(2px);
+
+  pointer-events: none;
+}
+
+.yellow {
+  --note-bg: #fff3b0;
+  --note-edge: #e9d97e;
+}
+
+.lilac {
+  --note-bg: #e9e2ff;
+  --note-edge: #cfc3f5;
+}
+
+.mint {
+  --note-bg: #d9f7e8;
+  --note-edge: #b6e6cf;
+}
+
+.peach {
+  --note-bg: #ffe4d1;
+  --note-edge: #f5c9ac;
+}
+
+.sky {
+  --note-bg: #dcecff;
+  --note-edge: #b9d6f5;
+}
+
+.head {
+  margin-bottom: 0.9rem;
+}
+
+.title {
+  display: inline-block;
+  padding-bottom: 0.3rem;
+
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: #3a2f10;
+
+  border-bottom: 2px dashed rgba(42, 36, 21, 0.22);
+
+  @include down(small) {
+    font-size: 1.25rem;
   }
+}
 
-  &.draw2::after{
-    content: '';
-    width: 100px;
-    height: 100px;
+.badge {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.18rem 0.5rem;
 
-    background: url('../assets/graffiti2.png');
-    background-size: 100px 100px;
-    opacity: 0.9;
+  border-radius: 999px;
+  border: 1px solid rgba(124, 45, 18, 0.2);
+  background: rgba(255, 255, 255, 0.55);
 
-    position: absolute;
-    bottom: 0.1rem;
-    right: 0.5rem;
-  }
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7c2d12;
+}
 
-  &.draw3::after{
-    content: '';
-    width: 115px;
-    height: 115px;
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
 
-    background: url('../assets/graffiti3.png');
-    background-size: 115px 115px;
-    opacity: 0.9;
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
 
-    position: absolute;
-    top: 2.7rem;
-    right: 0.1rem;
-  }
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #2f2a1c;
+}
 
-  &::before{
-    width: 35px;
-    height: 35px;
+.marker {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
 
-    content: '';
-    background: url('../assets/thumbtacks-back.png');
-    background-size: 35px 35px;          
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
 
-    position: absolute;
-    top: -7px;
-    left: 50%;
-    transform: translateX(-50%) rotate(calc(var(--deg) * -1));
-  }
-  &:nth-child(3n)::before{
-    filter: hue-rotate(225deg);
-  }
-  &:nth-child(5n)::before{
-    filter: hue-rotate(135deg);
-  }
+  font-size: 0.68rem;
+}
 
-  h2{
-    font-family: 'Permanent Marker', Poppins, cursive;
-    text-align: center;
-    text-decoration: underline;
-    width: 66%;
-  }
+.learned .marker {
+  color: #166534;
+  background: rgba(22, 101, 52, 0.12);
+}
 
-  ul{
-    width: 100%;
+.planned .marker {
+  color: #9a3412;
+  background: rgba(154, 52, 18, 0.1);
+}
 
-    list-style-type: none;
-    font-size: 1.4rem;
-
-    li {
-      font-family: 'Permanent Marker', Poppins, cursive;
-    }
-  }
+.favorite .marker {
+  color: #be185d;
+  background: rgba(190, 24, 93, 0.12);
 }

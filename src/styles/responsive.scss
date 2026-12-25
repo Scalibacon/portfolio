@@ -1,17 +1,21 @@
-@mixin for-size($device){
-  @if $device == mediumDesktop{
-    @media only screen and (max-width: 1000px){
-      @content;
-    }
+@use 'sass:map';
+
+$breakpoints: (
+  'wide': 1200px,
+  'desktop': 1000px,
+  'tablet': 800px,
+  'mobile': 600px,
+  'small': 420px,
+);
+
+@mixin down($name) {
+  $value: map.get($breakpoints, $name);
+
+  @if $value == null {
+    @error 'Breakpoint `#{$name}` não existe.';
   }
-  @else if $device == smallDesktop{
-    @media only screen and (max-width: 800px){
-      @content;
-    }
-  }
-  @else if $device == bigPhone{
-    @media only screen and (max-width: 600px){
-      @content;
-    }
+
+  @media only screen and (max-width: $value) {
+    @content;
   }
 }
