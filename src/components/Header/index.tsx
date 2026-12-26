@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { FiMenu, FiMoon, FiSun, FiX } from 'react-icons/fi';
-import logo from '../../assets/tetheus.svg';
+import logo from '../../assets/updated-tetheus.png';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { useTheme } from '../../hooks/useTheme';
 import styles from '../../styles/Header.module.scss';

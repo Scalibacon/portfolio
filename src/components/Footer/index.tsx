@@ -1,6 +1,6 @@
 import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa';
 import { FiArrowUp } from 'react-icons/fi';
-import logo from '../../assets/tetheus.svg';
+import logo from '../../assets/updated-tetheus.png';
 import styles from '../../styles/Footer.module.scss';
 
 const LINKS = [

@@ -1,4 +1,4 @@
-import { FaCode, FaHeart } from 'react-icons/fa';
+import { FaCode, FaHeart } from "react-icons/fa";
 import {
   FiArrowDown,
   FiArrowUpRight,
@@ -9,20 +9,20 @@ import {
   FiMail,
   FiMonitor,
   FiPhoneCall,
-} from 'react-icons/fi';
+} from "react-icons/fi";
 
-import Nerdola from '../assets/tetheus.svg';
-import Contact from '../components/Contact';
-import Footer from '../components/Footer';
-import Header from '../components/Header';
-import type { PostitTone, Skill } from '../components/Postit';
-import Postit from '../components/Postit';
-import Project from '../components/Project';
-import Resume from '../components/Resume';
-import Reveal from '../components/Reveal';
-import SectionTitle from '../components/SectionTitle';
-import Testimonials from '../components/Testimonials';
-import styles from '../styles/Home.module.scss';
+import Tetheus from "../assets/updated-tetheus.png";
+import Contact from "../components/Contact";
+import Footer from "../components/Footer";
+import Header from "../components/Header";
+import type { PostitTone, Skill } from "../components/Postit";
+import Postit from "../components/Postit";
+import Project from "../components/Project";
+import Resume from "../components/Resume";
+import Reveal from "../components/Reveal";
+import SectionTitle from "../components/SectionTitle";
+import Testimonials from "../components/Testimonials";
+import styles from "../styles/Home.module.scss";
 
 type SkillGroup = {
   title: string;
@@ -42,138 +42,146 @@ type ProjectData = {
 
 const SKILL_GROUPS: SkillGroup[] = [
   {
-    title: 'CORE',
-    tone: 'yellow',
+    title: "CORE",
+    tone: "yellow",
     rotation: -2.2,
     items: [
-      { label: 'JavaScript', learned: true },
-      { label: 'React', learned: true },
-      { label: 'Node.js', learned: true },
-      { label: 'HTML5', learned: true },
-      { label: 'CSS3', learned: true },
+      { label: "JavaScript", learned: true },
+      { label: "React", learned: true },
+      { label: "Node.js", learned: true },
+      { label: "HTML5", learned: true },
+      { label: "CSS3", learned: true },
     ],
   },
   {
-    title: 'STACK',
-    tone: 'lilac',
+    title: "STACK",
+    tone: "lilac",
     rotation: 1.8,
     items: [
-      { label: 'TypeScript', learned: true, favorite: true },
-      { label: 'NextJS', learned: true },
-      { label: 'PostgreSQL', learned: true },
-      { label: 'Express', learned: true },
-      { label: 'Socket.io', learned: true },
+      { label: "TypeScript", learned: true, favorite: true },
+      { label: "NextJS", learned: true },
+      { label: "PostgreSQL", learned: true },
+      { label: "Express", learned: true },
+      { label: "Socket.io", learned: true },
     ],
   },
   {
-    title: 'DADOS & TESTES',
-    tone: 'mint',
+    title: "DADOS & TESTES",
+    tone: "mint",
     rotation: -1.6,
     items: [
-      { label: 'Jest', learned: true },
-      { label: 'SQL Server', learned: true },
-      { label: 'Java', learned: true },
-      { label: 'MongoDB', learned: true },
-      { label: 'SQLite', learned: true },
-      { label: 'JSON', learned: true },
+      { label: "Jest", learned: true },
+      { label: "SQL Server", learned: true },
+      { label: "Java", learned: true },
+      { label: "MongoDB", learned: true },
+      { label: "SQLite", learned: true },
+      { label: "JSON", learned: true },
     ],
   },
   {
-    title: 'FERRAMENTAS',
-    tone: 'peach',
+    title: "FERRAMENTAS",
+    tone: "peach",
     rotation: 2,
     items: [
-      { label: 'Git', learned: true },
-      { label: 'GitHub', learned: true },
-      { label: 'API RESTful', learned: true },
-      { label: 'JWT', learned: true },
-      { label: 'Scrum', learned: true },
+      { label: "Git", learned: true },
+      { label: "GitHub", learned: true },
+      { label: "API RESTful", learned: true },
+      { label: "JWT", learned: true },
+      { label: "Scrum", learned: true },
     ],
   },
   {
-    title: 'EXTRAS',
-    tone: 'sky',
+    title: "EXTRAS",
+    tone: "sky",
     rotation: -1.2,
     items: [
-      { label: 'TypeORM', learned: true },
-      { label: 'JSP', learned: true },
-      { label: 'EJS', learned: true },
-      { label: 'Multer', learned: true },
-      { label: 'SASS', learned: true },
-      { label: 'Insomnia', learned: true },
+      { label: "TypeORM", learned: true },
+      { label: "JSP", learned: true },
+      { label: "EJS", learned: true },
+      { label: "Multer", learned: true },
+      { label: "SASS", learned: true },
+      { label: "Insomnia", learned: true },
     ],
   },
   {
-    title: 'TO-DO',
-    tone: 'sky',
+    title: "TO-DO",
+    tone: "sky",
     rotation: 2.4,
     items: [
-      { label: 'React Native' },
-      { label: 'CI/CD' },
-      { label: 'Docker', learned: true },
-      { label: 'AWS' },
-      { label: 'GraphQL', learned: true },
+      { label: "React Native" },
+      { label: "CI/CD" },
+      { label: "Docker", learned: true },
+      { label: "AWS" },
+      { label: "GraphQL", learned: true },
     ],
   },
   {
-    title: 'TO-DO',
-    tone: 'peach',
+    title: "TO-DO",
+    tone: "peach",
     rotation: -2,
     items: [
-      { label: 'Apache Kafka' },
-      { label: 'Elastic Search' },
-      { label: 'Electron' },
-      { label: 'Redis' },
-      { label: 'NGINX' },
+      { label: "Apache Kafka" },
+      { label: "Elastic Search" },
+      { label: "Electron" },
+      { label: "Redis" },
+      { label: "Python", learned: true },
     ],
   },
 ];
 
 const PROJECTS: ProjectData[] = [
   {
-    title: 'Neverland Heroes',
-    repository: 'https://github.com/Scalibacon/Neverland-Heroes-Java',
-    imgUrl:
-      'https://raw.githubusercontent.com/Scalibacon/Neverland-Heroes-Java/master/WebContent/img/board.jpg',
-    techs: ['Java', 'SQL Server', 'HTML', 'CSS', 'JavaScript'],
+    title: "Hermes Trading Solutions",
+    repository: "https://app.hermestech.io",
+    imgUrl: "./assets/hermes.png",
+    techs: ["React", "Next.js", "Python", "PostgreSQL"],
     description:
-      'Um jogo de cartas estratégico desenvolvido para ser jogado no navegador. É possível montar um baralho e jogar contra uma IA de qualidade duvidosa. Existem mais de 100 cartas diferentes programadas individualmente. Nesse projeto usei Java e SQL Server no backend e HTML, CSS e JavaScript no frontend.',
+      "Uma plataforma completa para dar suporte a traders de commodities, permitindo gerenciar diversas entidades e fluxos desse mercado, indo desde o controle de contratos, pedidos e faturas, até o gerenciamento de estoque, transformação de produtos, controle logístico e gerenciamento de riscos. Essa aplicação conta com uma API GraphQL feita em Python, utilizando Strawberry e SQLAlchemy com PostgresSQL. O frontend foi feito em React e depois migrado para Next.js.",
   },
   {
-    title: 'Face2Face',
-    repository: 'https://github.com/Scalibacon/video-call-js/',
+    title: "Neverland Heroes",
+    repository: "https://github.com/Scalibacon/Neverland-Heroes-Java",
     imgUrl:
-      'https://raw.githubusercontent.com/Scalibacon/video-call-js/master/src/public/assets/face2face_home.png',
-    techs: ['Node.js', 'Socket.IO', 'PeerJS', 'JavaScript'],
+      "https://raw.githubusercontent.com/Scalibacon/Neverland-Heroes-Java/master/WebContent/img/board.jpg",
+    techs: ["Java", "SQL Server", "HTML", "CSS", "JavaScript"],
     description:
-      'Um projeto pessoal simples, feito para realizar chamadas de vídeo com várias pessoas facilmente. Foi feito com Node.js, HTML, CSS e JavaScript, permitindo criar salas de vídeo ou ingressar em uma já existente. É possível fechar a câmera e o microfone também. Para possibilitar a conexão simultânea e em tempo real utilizei o Socket.IO juntamente com o PeerJS.',
+      "Um jogo de cartas estratégico desenvolvido para ser jogado no navegador. É possível montar um baralho e jogar contra uma IA de qualidade duvidosa. Existem mais de 100 cartas diferentes programadas individualmente. Nesse projeto usei Java e SQL Server no backend e HTML, CSS e JavaScript no frontend.",
   },
   {
-    title: 'Web Service OCR + TTS',
-    repository: 'https://github.com/Scalibacon/webservice-ocr-tts/',
+    title: "Face2Face",
+    repository: "https://github.com/Scalibacon/video-call-js/",
     imgUrl:
-      'https://raw.githubusercontent.com/Scalibacon/webservice-ocr-tts/master/client/public/assets/client_screenshot.png',
-    techs: ['Node.js', 'Tesseract', 'React', 'TTS'],
+      "https://raw.githubusercontent.com/Scalibacon/video-call-js/master/src/public/assets/face2face_home.png",
+    techs: ["Node.js", "Socket.IO", "PeerJS", "JavaScript"],
     description:
-      'Um web service, feito como parte do meu TCC, capaz de receber imagens, reconhecer e extrair o texto presente nelas e retornar o texto para o client. Também foi desenvolvido um protótipo de client para consumir o web service e utilizar um TTS para ler o texto extraído para o usuário. Utilizei Node.js e o OCR Tesseract no lado do web service e React para fazer o protótipo de client.',
+      "Um projeto pessoal simples, feito para realizar chamadas de vídeo com várias pessoas facilmente. Foi feito com Node.js, HTML, CSS e JavaScript, permitindo criar salas de vídeo ou ingressar em uma já existente. É possível fechar a câmera e o microfone também. Para possibilitar a conexão simultânea e em tempo real utilizei o Socket.IO juntamente com o PeerJS.",
   },
   {
-    title: 'Back-end de E-Commerce',
-    repository: 'https://github.com/Scalibacon/node-store-backend/',
+    title: "Web Service OCR + TTS",
+    repository: "https://github.com/Scalibacon/webservice-ocr-tts/",
     imgUrl:
-      'https://raw.githubusercontent.com/Scalibacon/node-store-backend/master/src/public/assets/nodestore_code.png',
-    techs: ['Node.js', 'JWT', 'Jest', 'SQL'],
+      "https://raw.githubusercontent.com/Scalibacon/webservice-ocr-tts/master/client/public/assets/client_screenshot.png",
+    techs: ["Node.js", "Tesseract", "React", "TTS"],
     description:
-      'Esse projeto, feito em Node.js, teve como objetivo simular alguns comportamentos de um back-end de e-commerce. Possui: CRUD de produtos com imagens; listagem de produtos com filtros simultâneos; testes automatizados unitários e de integração; autenticação e autorização com JWT; CRUD de usuários e de administradores.',
+      "Um web service, feito como parte do meu TCC, capaz de receber imagens, reconhecer e extrair o texto presente nelas e retornar o texto para o client. Também foi desenvolvido um protótipo de client para consumir o web service e utilizar um TTS para ler o texto extraído para o usuário. Utilizei Node.js e o OCR Tesseract no lado do web service e React para fazer o protótipo de client.",
   },
   {
-    title: 'Be The Hero',
-    repository: 'https://github.com/Scalibacon/BeTheHero',
+    title: "Back-end de E-Commerce",
+    repository: "https://github.com/Scalibacon/node-store-backend/",
     imgUrl:
-      'https://raw.githubusercontent.com/Scalibacon/BeTheHero/master/frontend/src/assets/bethehero_home.png',
-    techs: ['React', 'React Native', 'Node.js', 'Knex', 'SQLite'],
+      "https://raw.githubusercontent.com/Scalibacon/node-store-backend/master/src/public/assets/nodestore_code.png",
+    techs: ["Node.js", "JWT", "Jest", "SQL"],
     description:
-      'Esse projeto foi realizado em um evento da Rocketseat. Nessa aplicação é possível que ONGs se cadastrem e postem seus casos para que os usuários possam entrar em contato para auxiliar de alguma forma. O back-end funciona como uma API e foi feito usando Node.js, Knex e SQLite. O front-end foi feito tanto para a web com React como para mobile com React Native.',
+      "Esse projeto, feito em Node.js, teve como objetivo simular alguns comportamentos de um back-end de e-commerce. Possui: CRUD de produtos com imagens; listagem de produtos com filtros simultâneos; testes automatizados unitários e de integração; autenticação e autorização com JWT; CRUD de usuários e de administradores.",
+  },
+  {
+    title: "Be The Hero",
+    repository: "https://github.com/Scalibacon/BeTheHero",
+    imgUrl:
+      "https://raw.githubusercontent.com/Scalibacon/BeTheHero/master/frontend/src/assets/bethehero_home.png",
+    techs: ["React", "React Native", "Node.js", "Knex", "SQLite"],
+    description:
+      "Esse projeto foi realizado em um evento da Rocketseat. Nessa aplicação é possível que ONGs se cadastrem e postem seus casos para que os usuários possam entrar em contato para auxiliar de alguma forma. O back-end funciona como uma API e foi feito usando Node.js, Knex e SQLite. O front-end foi feito tanto para a web com React como para mobile com React Native.",
   },
 ];
 
@@ -193,12 +201,14 @@ const Home = () => {
 
               <p className={styles.hello}>Olá, eu sou</p>
               <h1 className={styles.title}>
-                Matheus <span className={styles.highlight}>“Scali”</span> Nascimento
+                Matheus <span className={styles.highlight}>“Scali”</span>{" "}
+                Nascimento
               </h1>
 
               <p className={styles.lead}>
-                Desenvolvedor full-stack apaixonado por criar coisas fora do CRUD padrão — de
-                dashboards a jogos de cartas online. No dia a dia, React, Node.js e TypeScript.
+                Desenvolvedor full-stack apaixonado por criar coisas fora do
+                CRUD padrão — de dashboards a jogos de cartas online. No dia a
+                dia, React, Node.js e TypeScript.
               </p>
 
               <ul className={styles.roles}>
@@ -222,13 +232,22 @@ const Home = () => {
             <div className={styles.heroVisual}>
               <div className={styles.portraitFrame}>
                 <div className={styles.portraitInner}>
-                  <img src={Nerdola} alt="Ilustração do Tetheus, o avatar do Matheus" />
+                  <img
+                    src={Tetheus}
+                    alt="Ilustração do Tetheus, o avatar do Matheus"
+                  />
                 </div>
               </div>
 
-              <span className={`${styles.floatChip} ${styles.chipReact}`}>React</span>
-              <span className={`${styles.floatChip} ${styles.chipNode}`}>Node.js</span>
-              <span className={`${styles.floatChip} ${styles.chipTs}`}>TypeScript</span>
+              <span className={`${styles.floatChip} ${styles.chipReact}`}>
+                React
+              </span>
+              <span className={`${styles.floatChip} ${styles.chipNode}`}>
+                Node.js
+              </span>
+              <span className={`${styles.floatChip} ${styles.chipTs}`}>
+                TypeScript
+              </span>
 
               <span className={styles.expBadge}>
                 <strong>11+</strong>
@@ -249,7 +268,7 @@ const Home = () => {
               kicker="Sobre"
               title="Resumão"
               icon={<FiBookOpen />}
-              description="Quem é o cara por trás do código? Um breve dossiê, sem enrolação."
+              description="Quem é o cara por trás do código?"
             />
 
             <Reveal>
@@ -288,13 +307,25 @@ const Home = () => {
 
               <div className={styles.legend}>
                 <span>
-                  <FiCheck className={styles.legendLearned} aria-hidden="true" /> já domino
+                  <FiCheck
+                    className={styles.legendLearned}
+                    aria-hidden="true"
+                  />{" "}
+                  já domino
                 </span>
                 <span>
-                  <FiClock className={styles.legendPlanned} aria-hidden="true" /> quero aprender
+                  <FiClock
+                    className={styles.legendPlanned}
+                    aria-hidden="true"
+                  />{" "}
+                  quero aprender
                 </span>
                 <span>
-                  <FaHeart className={styles.legendFavorite} aria-hidden="true" /> favorita
+                  <FaHeart
+                    className={styles.legendFavorite}
+                    aria-hidden="true"
+                  />{" "}
+                  favorita
                 </span>
               </div>
             </div>

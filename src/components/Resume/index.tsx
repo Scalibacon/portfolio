@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { FiEye } from 'react-icons/fi';
-import TetheusBombado from '../../assets/tetheus-bombado-censurado.jpg';
-import TetheusSombra from '../../assets/tetheus-bombado-shadow.png';
+import NewTetheusSombra from '../../assets/new-tetheus-bombado-shadow.png';
+import NewTetheusBombado from '../../assets/new-tetheus-bombado.png';
 import WantedStamp from '../../assets/wanted-stamp.png';
 import styles from '../../styles/Resume.module.scss';
 
@@ -33,10 +33,10 @@ const Resume = () => {
         <figure className={styles.photo} tabIndex={0}>
           <img
             className={styles.photoMain}
-            src={TetheusBombado}
+            src={NewTetheusBombado}
             alt="Matheus caracterizado como um fora da lei, em uma foto estilo cartaz de procurado"
           />
-          <img className={styles.photoAlt} src={TetheusSombra} alt="" aria-hidden="true" />
+          <img className={styles.photoAlt} src={NewTetheusSombra} alt="" aria-hidden="true" />
           <img className={styles.stamp} src={WantedStamp} alt="" aria-hidden="true" />
 
           <figcaption className={styles.hint}>
